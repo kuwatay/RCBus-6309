@@ -1,0 +1,247 @@
+** Drc report for rcbus-6309e.kicad_pcb **
+** Created on 2026-11-07T14:21:11 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 60 DRC violations **
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1230 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(154.0000 mm, 113.5600 mm): セグメント (Edge.Cuts 上)
+    @(154.1450 mm, 144.2009 mm): セグメント (F.Silkscreen 上)
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1336 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(154.1450 mm, 153.1315 mm): セグメント (F.Silkscreen 上)
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1329 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(156.8958 mm, 143.0198 mm): セグメント (F.Silkscreen 上)
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1329 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(156.8958 mm, 153.1315 mm): セグメント (F.Silkscreen 上)
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(154.3720 mm, 155.7660 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(156.9720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(159.5120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(162.0520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(164.5920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(167.1320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(169.6720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(172.2120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(174.7520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(177.2920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(179.8320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(182.3720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(184.9120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(187.4520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(189.9920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(192.5320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(195.0720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(197.6120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(200.1520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(202.6920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(205.2320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(207.7720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(210.3120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(212.8520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(215.3920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(217.9320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(220.4720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(223.0120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(225.5520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(228.0920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(230.6320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(233.1720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(235.7120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(238.2520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(240.7920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(243.3320 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(245.8720 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(248.4120 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(250.9520 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(253.4920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[silk_edge_clearance]: 基板端でシルクスクリーンが切り取られている (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.0000 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(153.8986 mm, 153.3652 mm): セグメント (Edge.Cuts 上)
+    @(256.0920 mm, 153.1060 mm): セグメント of J1 、B.Silkscreen 上
+[lib_footprint_issues]: 現在の構成にはフットプリント ライブラリ 'Mounting_Holes' が含まれていません
+    Local override; warning
+    @(158.9278 mm, 120.2436 mm): フットプリント < リファレンス指定子なし >
+[lib_footprint_mismatch]: フットプリント 'C_Disc_D3.0mm_W2.0mm_P2.50mm' が、ライブラリ 'Capacitor_THT' のコピーと一致しません
+    Local override; warning
+    @(229.0000 mm, 118.7500 mm): フットプリント C1
+[lib_footprint_mismatch]: フットプリント 'C_Disc_D3.0mm_W2.0mm_P2.50mm' が、ライブラリ 'Capacitor_THT' のコピーと一致しません
+    Local override; warning
+    @(167.2500 mm, 122.1740 mm): フットプリント C2
+[lib_footprint_mismatch]: フットプリント 'C_Disc_D3.0mm_W2.0mm_P2.50mm' が、ライブラリ 'Capacitor_THT' のコピーと一致しません
+    Local override; warning
+    @(206.9240 mm, 137.1660 mm): フットプリント C3
+[lib_footprint_mismatch]: フットプリント 'PinHeader_1x02_P2.54mm_Vertical' が、ライブラリ 'Connector_PinHeader_2.54mm' のコピーと一致しません
+    Local override; warning
+    @(245.3640 mm, 148.0820 mm): フットプリント JP1
+[lib_footprint_mismatch]: フットプリント 'DIP-20_W7.62mm' が、ライブラリ 'Package_DIP' のコピーと一致しません
+    Local override; warning
+    @(159.5120 mm, 126.2380 mm): フットプリント U4
+[lib_footprint_mismatch]: フットプリント 'DIP-14_W7.62mm' が、ライブラリ 'Package_DIP' のコピーと一致しません
+    Local override; warning
+    @(225.9640 mm, 131.9160 mm): フットプリント U3
+[lib_footprint_mismatch]: フットプリント 'PinHeader_1x02_P2.54mm_Vertical' が、ライブラリ 'Connector_PinHeader_2.54mm' のコピーと一致しません
+    Local override; warning
+    @(249.7746 mm, 148.0878 mm): フットプリント JP2
+[lib_footprint_mismatch]: フットプリント 'DIP-40_W15.24mm' が、ライブラリ 'Package_DIP' のコピーと一致しません
+    Local override; warning
+    @(224.8200 mm, 112.5000 mm): フットプリント U1
+[lib_footprint_mismatch]: フットプリント 'C_Disc_D3.0mm_W2.0mm_P2.50mm' が、ライブラリ 'Capacitor_THT' のコピーと一致しません
+    Local override; warning
+    @(199.0000 mm, 147.5000 mm): フットプリント C4
+[lib_footprint_mismatch]: フットプリント 'PinHeader_1x40_P2.54mm_Horizontal' が、ライブラリ 'Connector_PinHeader_2.54mm' のコピーと一致しません
+    Local override; warning
+    @(155.7020 mm, 151.6660 mm): フットプリント J1
+[silk_overlap]: シルクスクリーンのクリアランス (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1297 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(246.6940 mm, 146.8120 mm): セグメント of JP1 、F.Silkscreen 上
+    @(247.5000 mm, 146.5000 mm): JP2のリファレンスフィールド
+[silk_overlap]: シルクスクリーンのクリアランス (基板の設定のシルクスクリーンの制約 クリアランス 0.1524 mm; 現状 0.1297 mm)
+    Rule: 基板の設定のシルクスクリーンの制約; warning
+    @(246.6940 mm, 146.8120 mm): セグメント of JP1 、F.Silkscreen 上
+    @(247.5000 mm, 146.5000 mm): JP2のリファレンスフィールド
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(241.4240 mm, 128.6660 mm): C5のリファレンスフィールド
+    @(242.8840 mm, 128.9160 mm): PTHパッド 2 [Q] (R10)
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(241.4240 mm, 128.6660 mm): C5のリファレンスフィールド
+    @(239.9240 mm, 128.9160 mm): PTHパッド 1 [Net-(U5A-Q)] (R9)
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

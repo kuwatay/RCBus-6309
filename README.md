@@ -7,6 +7,10 @@ An HD63C09E CPU card for the 40-pin RC2014/RCBus backplane, designed to build a 
 The design is based on the **6809 CPU Card for RC2014 by EtchedPixels (Alan Cox)**. This project extends the design with external E/Q clock generation for the E-series processor, a replaceable oscillator, and reset circuitry. The CPU card was first brought up at 1.8432 MHz with a simple memory and serial configuration, and later tested at 3 MHz with banked memory and FUZIX. Experimental 4 MHz operation with a 16 MHz oscillator has also been demonstrated, including a successful 2 MiB CompactFlash read test.
 
 
+> **Hardware release v1.0:** Alan Cox granted permission on December 13, 2026 to publish the modified CPU card design under CERN-OHL-P-2.0. The release includes hardware design files, diagnostic firmware, photographs and technical documentation.
+
+Companion project: [RCBus-6309-FUZIX](https://github.com/kuwatay/RCBus-6309-FUZIX)
+
 <p align="center">
   <img src="images/RCBus-6309E.jpg" width="48%" alt="HD63C09E CPU card">
   <img src="images/RCBus-6309E2.jpg" width="48%" alt="HD63C09E CPU card">
@@ -89,13 +93,7 @@ These addresses describe the tested system; peripheral card settings must match 
 
 ## Hardware design and fabrication
 
-The KiCad project is located under `hardware/cpu-board/`. Open `rcbus-6309e.kicad_pro` with a compatible version of KiCad. The schematic and PCB retain their original project names.
-
-The custom footprint library `RCBus_6309E.pretty/` uses a project-relative path through `fp-lib-table`. The four custom symbols (`DS1232N`, `HD63C09E`, `OSC_DIP8_DIP14`, `RESET_SW`) are supplied in a project-local `Custom.kicad_sym` with `sym-lib-table`. The owner has verified that the project opens and works in KiCad with these libraries.
-
-The schematic PDF, BOM and fabrication data have been prepared. RN2 is a 4.7 kΩ eight-element bussed resistor network. Before ordering a PCB, verify the board revision, schematic/PCB consistency, Gerber and drill files, and ERC/DRC results. The KiCad version used for the final release and the exact board revision are to be documented.
-
-When assembling the system, verify oscillator pinout and voltage, E/Q timing, reset wiring and peripheral address settings against the actual schematic. Do not fit both oscillator packages or connect competing clock/reset outputs. The initial design study is historical and is not a substitute for the final schematic or assembly instructions.
+The KiCad project is in `hardware/cpu-board/`. See the [schematic PDF](docs/schematics/rcbus-6309e-schematic.pdf), [BOM](hardware/cpu-board/bom/BOM.md), [assembly notes](hardware/cpu-board/bom/ASSEMBLY.md) and [fabrication archive](hardware/cpu-board/fabrication/gerber.zip). Before ordering a board, verify the PCB revision, KiCad version, ERC/DRC and Gerber/drill consistency. Standard operation is 3 MHz; 4 MHz is experimental, beyond the rated CPU speed.
 
 ## Hardware validation
 
@@ -121,7 +119,7 @@ The initial test system used the HD63C09E, a 7.3728 MHz oscillator (E/Q at 1.843
 
 Measurements were made using an oscilloscope, Digilent Digital Discovery with WaveForms, and a ZEROPLUS Logic Cube LAP-C(16032). Signals examined included RESET, E, Q, address lines, R/W, `/RD`, `/WR`, `/MREQ`, `/IORQ`, ROM select and ACIA chip select.
 
-See the [SC708 test memory card modification notes (Japanese)](docs/SC708_6309E_TestMemory_Modification.md) for details. The original Flash-based design proposal and the actual W27C512 installation with A15 held low use different ROM offsets.
+The detailed SC708 modification notes remain private pending separate third-party material review. The original Flash-based proposal and the actual W27C512 installation with A15 held low use different ROM offsets.
 
 
 <p align="center">
@@ -157,21 +155,17 @@ The diagnostic ROM v1.0 was developed to verify the hardware before the FUZIX po
 - TMS9918A VBlank interrupt operation and coexistence with UART interrupts.
 - SWI/RTI operation.
 
-The diagnostic firmware is intended to be maintained in this hardware repository under `firmware/diagnostic/`.
+The diagnostic firmware source and built ROM images are included under `firmware/diagnostic/`.
 
 ### Test documentation and reproducibility
 
-The following layout is planned for publishing the hardware-only test material. The filenames below identify existing development artifacts; their inclusion and redistribution status must be checked before publication.
-
 | Location | Contents |
 | --- | --- |
-| `docs/` | [SC708_6309E_TestMemory_Modification.md](docs/SC708_6309E_TestMemory_Modification.md) — SC708 test memory card modification notes (Japanese) |
-| `firmware/tests/` | BRA, RAM55AA, FE80 read loop and 6850 echo test programs and ROM images |
-| `firmware/ram-diagnostic/` | `RAM_Diagnostic.asm` and `W27C512_A15Low_RAM_Diagnostic.bin` (initial 32 KiB test) |
-| `firmware/diagnostic/` | Later banked-memory diagnostic ROM v1.0, source and build tools |
-| `tests/measurements/` | `Memory-access-timing-after-reset.sr`, `Memory-access-bra.sr`, `Memory-access-ram.sr`, `6809E.csv` |
-| `tests/logs/` | Diagnostic output and hardware test logs |
-| `docs/` | Hardware-only test report, troubleshooting notes and design history |
+| [firmware/tests/](firmware/tests/README.md) | Initial bring-up sources and ROMs |
+| [firmware/ram-diagnostic/](firmware/ram-diagnostic/README.md) | 32 KiB RAM diagnostic |
+| [firmware/diagnostic/](firmware/diagnostic/README.md) | Diagnostic ROM v1.0, 16 KiB and 512 KiB images, build tools |
+| [tests/measurements/](tests/measurements/README.md) | Logic analyzer captures (large raw CSV excluded) |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Hardware validation report |
 
 Use the ROM image appropriate to the memory and serial configuration. The initial 64 KiB W27C512 images and the later banked Flash images are not interchangeable. RAM diagnostics overwrite RAM; back up any required contents before running them. Retain the original November development report privately or prepare a hardware-only edition before publication, since it also contains detailed GAME09 material.
 
@@ -181,7 +175,7 @@ Use the ROM image appropriate to the memory and serial configuration. The initia
 
 FUZIX 0.5 was successfully brought up using the upstream `rcbus-6809` platform as the basis. The port uses the TMS9918A VBlank interrupt instead of the originally planned MC6840 timer. Automatic CF boot, root filesystem mounting, login, shell commands, filesystem operations and basic multitasking were tested on real hardware.
 
-The separate `RCBus-6309-FUZIX` project provides the porting patches, boot ROM and Docker-based cross-build environment. Its v1.0-rc1 build reproduced the previously tested kernel and boot ROM byte-for-byte; the newly generated complete CF image has not yet been confirmed by a separate hardware regression test.
+The separate [RCBus-6309-FUZIX](https://github.com/kuwatay/RCBus-6309-FUZIX) project provides the porting patches, boot ROM and Docker-based cross-build environment. Its v1.0-rc1 build reproduced the previously tested kernel and boot ROM byte-for-byte; the newly generated complete CF image has not yet been confirmed by a separate hardware regression test.
 
 
 <p align="center">
@@ -222,7 +216,7 @@ This is an end-to-end FUZIX read benchmark, not a measurement of the raw CF inte
 
 GAME09 was not part of the original hardware design objectives. A GAME09 interpreter adaptation was prepared later as an application-level hardware test and ran successfully on the initial SC708/6850 system. GAME09 and GAME09C are planned for a separate repository after copyright and redistribution review. ROM binaries, dumps, patch scripts and detailed porting documentation are outside the scope of this hardware repository.
 
-Repository links will be added when the related projects are published.
+GAME09 repository links will be added if and when published.
 
 ## Technical documentation
 
@@ -232,37 +226,38 @@ The technical documents are primarily written in Japanese.
 - [Memory map](docs/MEMORY_MAP.md)
 - [I/O map](docs/IO_MAP.md)
 - [Hardware validation report](docs/TEST_REPORT.md)
-- [SC708 memory modification (Japanese)](docs/SC708_6309E_TestMemory_Modification.md)
-- [Schematic PDF](docs/schematics/rcbus-6309e-schematic.pdf)
-- [Bill of materials](hardware/cpu-board/bom/BOM.md)
-- [Assembly notes](hardware/cpu-board/bom/ASSEMBLY.md)
 - [Changelog](CHANGELOG.md)
 
 ## Repository layout
 
-Planned public layout (some supporting files are still being prepared):
+Hardware release layout (overview):
 
 ```text
 RCBus-6309/
 ├── README.md
 ├── README-jp.md
 ├── LICENSE
+├── LICENSES/
 ├── THIRD_PARTY.md
 ├── CHANGELOG.md
 ├── hardware/
-│   └── cpu-board/       # KiCad project, local libraries, BOM, fabrication files
+│   └── cpu-board/
 ├── firmware/
-│   ├── tests/           # Initial bring-up test programs
-│   ├── ram-diagnostic/  # Initial 32 KiB RAM diagnostic
-│   └── diagnostic/      # Banked-memory diagnostic ROM v1.0
-├── docs/                # Hardware documentation, schematic PDF, design history
-│   ├── SC708_6309E_TestMemory_Modification.md
-│   └── ...
-├── images/              # Board and system photographs
+│   ├── tests/
+│   ├── ram-diagnostic/
+│   └── diagnostic/
+├── docs/
+│   ├── HARDWARE.md
+│   ├── schematics/
+│   ├── IO_MAP.md
+│   ├── MEMORY_MAP.md
+│   └── TEST_REPORT.md
+├── images/
 └── tests/
-    ├── measurements/    # Logic analyzer captures and CSV
-    └── logs/            # Hardware test records
+    └── measurements/
 ```
+
+`docs/history/` is retained privately. The SC708 modification notes remain private pending separate review.
 
 ## Design history
 
@@ -274,5 +269,5 @@ Many thanks to Alan Cox (EtchedPixels) for the original 6809 CPU card design and
 
 Upstream FUZIX: <https://www.fuzix.org/>
 
-This is an independent community project, not an official RC2014 or FUZIX release. The original hardware design, adapted circuitry and library elements must be attributed and their redistribution terms respected. [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md) are provisional. Publication of the derived design is pending clarification of the original design’s redistribution terms; no new license is asserted over third-party material by this README. FUZIX and GAME09 software are subject to their own licensing terms.
+This is an independent community project, not an official RC2014 or FUZIX release. With Alan Cox’s permission of December 13, 2026, the modified CPU card design is released under CERN-OHL-P-2.0. Independently authored firmware uses MIT; independently authored general documentation, photographs and measurements use CC BY 4.0. Third-party material retains its own terms. See [LICENSE](LICENSE), [THIRD_PARTY.md](THIRD_PARTY.md) and the [hardware notice](hardware/cpu-board/NOTICE.md). FUZIX and GAME09 software are subject to their own licensing terms.
 

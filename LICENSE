@@ -1,20 +1,16 @@
-RCBus-6309 — licensing notice (draft, 2026-12-13)
-Copyright (c) 2026 Yoshitaka Kuwata (original contributions only).
+RCBus-6309 — license notice
+Copyright (c) 2026 Yoshitaka Kuwata (original contributions).
+Original CPU card design: Alan Cox (EtchedPixels), 2020.
 
-This is a proposed multi-license notice for owner approval, not a grant of
-rights to third-party material. Do not publish the derived CPU-board design
-until the upstream licensing question has been resolved.
+The modified CPU-card design, including KiCad schematic and PCB files,
+associated design documentation, schematic PDF and fabrication data, is
+released under CERN Open Hardware Licence Version 2 - Permissive
+(CERN-OHL-P-2.0), with permission from Alan Cox dated 2026-12-13.
+See hardware/cpu-board/NOTICE.md and LICENSES/CERN-OHL-P-2.0.txt.
 
-Proposed allocation after approval by the relevant rights holders:
-* Original hardware contributions: CERN-OHL-P-2.0, subject to upstream
-  permission and any conditions it imposes. No license is asserted over
-  Alan Cox's original design or over the combined design pending clearance.
-* Independently authored firmware and tools: MIT (LICENSES/MIT.txt), once
-  authorship and absence of incompatible third-party material are confirmed.
-* Independently authored documentation and photographs: CC-BY-4.0.
-* Independently authored standalone symbols and footprints: CERN-OHL-P-2.0.
-  Any copied or adapted KiCad library items retain their applicable license.
-
-Third-party material is not relicensed by this notice. See THIRD_PARTY.md.
-FUZIX, GAME09 and GAME09C are separate projects and are not covered here.
-Official license texts and references are listed in LICENSES/README.md.
+Independently authored firmware and tools: MIT (LICENSES/MIT.txt).
+Independently authored general documentation, photographs and measurement
+records: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
+Third-party material retains its own applicable terms, including KiCad
+library material; see THIRD_PARTY.md. No rights over unrelated third-party
+material are asserted. FUZIX and GAME09 are separate projects.

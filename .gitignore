@@ -1,47 +1,49 @@
 # macOS
 .DS_Store
 ._*
-
-# KiCad local settings
-*.kicad_prl
-fp-info-cache
-
-# KiCad backups and lock files
-*-backups/
-*.bak
-*.bck
-*.lck
-~*.lck
-_autosave-*
-*.kicad_pcb-bak
-*.kicad_sch-bak
-
-# Generated netlists
-*.net
-
-# FreeRouting temporary files
-temp-freerouting.dsn
-freerouting-saved.ses
-freerouting-saved.rules
-
-# Firmware build artifacts
-/firmware/diagnostic/output/
-/firmware/diagnostic/build/
-
-/output/
-/release/
+__MACOSX/
+.AppleDouble
+.LSOverride
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
+
+# KiCad local files
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro-bak
+*.kicad_prl-bak
+*.sch-bak
+*.pcb-bak
+*.lck
+*.lck~
+*-backups/
+fp-info-cache
+
+# Editor and local secrets
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+.env
+.env.local
+.env.*.local
+
+# Generated firmware build directories
+/firmware/diagnostic/build/
+/firmware/diagnostic/output/
+
+# Large raw measurements
+/tests/measurements/6809E.csv
 
 # Private development history
 /docs/history/
 
-# Hardware design files pending license clarification
-/hardware/
-/docs/schematics/
-/docs/HARDWARE.md
-
-# SC708 modification details pending review
+# SC708 notes pending separate third-party review
 /docs/SC708_6309E_TestMemory_Modification.md

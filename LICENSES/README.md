@@ -1,12 +1,10 @@
 # License texts
 
-The MIT text is included locally. The following authoritative texts are linked;
-retrieve unmodified copies before activating the proposed hardware license or
-redistributing standalone third-party libraries, as applicable.
-
-- CERN-OHL-P-2.0: https://cern-ohl.web.cern.ch/ ; https://spdx.org/licenses/CERN-OHL-P-2.0.html
+- CERN-OHL-P-2.0: `CERN-OHL-P-2.0.txt`; authoritative source: https://cern-ohl.web.cern.ch/ ; SPDX text: https://spdx.org/licenses/CERN-OHL-P-2.0.html
+- MIT: `MIT.txt`.
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode
-- CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/legalcode
-- KiCad library exception: https://www.kicad.org/libraries/license/
+- KiCad library terms: https://www.kicad.org/libraries/license/ (CC BY-SA 4.0 with exception, where applicable).
 
-No CERN license grant over the derived CPU design is made by this draft.
+See the root LICENSE and THIRD_PARTY.md for scope.
+
+The CERN text was transcribed from the SPDX plain-text listing; direct download was unavailable. Before publishing, replace with the authoritative text downloaded from the source if possible.

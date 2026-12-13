@@ -1,6 +1,8 @@
 # Third-party material and acknowledgements
 
-Review date: 2026-12-13. This is a provenance record, not a legal clearance.
+Review date: 2026-12-14. Hardware release v1.0.
+The modified CPU card is licensed under CERN-OHL-P-2.0 with the original
+designer's permission. Other third-party terms remain applicable.
 
 ## EtchedPixels — 6809 CPU Card for RC2014
 
@@ -11,18 +13,18 @@ Author: Alan Cox (EtchedPixels). Published 2020-05-28.
 
 RCBus-6309 is based on this design, including the Motorola-to-RCBus bus
 interface and $FE00–$FEFF I/O decoding. Local changes include HD63C09E
-external E/Q clock generation and reset circuitry. No explicit redistribution
-license was found on the pages reviewed. The original downloadable schematic
-and PCB could not be retrieved for inspection. Permission and terms remain
-unconfirmed; preserve existing notices and withhold the derived design files,
-PDF schematic, Gerbers and other derived design exports pending clarification.
+external E/Q clock generation and reset circuitry. On 2026-12-13, Alan Cox explicitly agreed in the retro-comp discussion to
+publication of the modified hardware design under CERN-OHL-P-2.0 with full
+credit to his original design. His permission concerns this modified design,
+not a blanket relicensing of unrelated hardware or software. The original
+notices must be retained. See hardware/cpu-board/NOTICE.md.
 
 ## Small Computer Central — SC708 v1.0
 
 - https://smallcomputercentral.com/rcbus/sc700-series/sc708-rcbus-z80-sbc-module/
 - https://oshwlab.com/sccousins/sc706-v1-0-z80-cpu-for-rcbus_copy_copy
 
-The linked OSHWLab hardware project is marked Public Domain. The local
+The linked OSHWLab hardware project is marked Public Domain. The withheld local
 SC708 modification notes describe a test-memory configuration; the original
 SC708 PCB and firmware are not distributed as part of this project. Reference:
 SC708 schematic v1.0.0 (2023-04-04), as identified in the local notes.
@@ -38,7 +40,7 @@ Using library data in a design does not by itself impose CC BY-SA on that
 design or its generated outputs. Standalone redistribution of library data,
 including modified collections, must retain applicable license and attribution.
 The four Custom symbols are believed to have been authored locally; verify
-provenance of those and both custom footprints before release. If derived
+provenance of those and both custom footprints before publishing the hardware design. If derived
 from official libraries, preserve the KiCad terms and notices.
 
 ## External hardware and software

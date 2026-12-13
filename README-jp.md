@@ -7,6 +7,10 @@ RC2014/RCBusの40ピンバックプレーンに対応したHD63C09E CPUカード
 **EtchedPixels（Alan Cox氏）の6809 CPU Card for RC2014** を基本設計とし、E版CPU用の外部E/Qクロック生成回路、交換式オシレータ、リセット回路などを追加・改良しました。初期の立上げでは簡単なメモリ・シリアル構成で1.8432 MHzの動作を確認し、その後、バンク切替メモリを用いた3 MHzの構成でFUZIXの動作に成功しています。さらに、16 MHzオシレータによる実験的な4 MHz動作でもFUZIXの起動と2 MiBのCompactFlash連続読出しに成功しました。
 
 
+> **ハードウェア正式公開版（v1.0）：** Alan Cox氏より2026年12月13日に許諾を得たため、CPUカードの改変設計を CERN-OHL-P-2.0 で公開します。診断ROM、実機写真、技術資料も収録します。
+
+関連プロジェクト：[RCBus-6309-FUZIX](https://github.com/kuwatay/RCBus-6309-FUZIX)
+
 <p align="center">
   <img src="images/RCBus-6309E.jpg" width="48%" alt="HD63C09E CPUカード">
   <img src="images/RCBus-6309E2.jpg" width="48%" alt="HD63C09E CPUカード">
@@ -89,13 +93,7 @@ Flashページは `$00–$1F`、SRAMページは `$20–$3F` です。実機構�
 
 ## ハードウェア設計・基板製造
 
-KiCadプロジェクトは `hardware/cpu-board/` に配置します。対応するKiCadで `rcbus-6309e.kicad_pro` を開いてください。回路図・PCBのプロジェクト名は従来のものを維持します。
-
-独自フットプリント `RCBus_6309E.pretty/` は `fp-lib-table` からプロジェクト相対パスで参照します。独自シンボル4種類（`DS1232N`、`HD63C09E`、`OSC_DIP8_DIP14`、`RESET_SW`）は `Custom.kicad_sym` と `sym-lib-table` に収録・登録済みです。プロジェクト内のライブラリを使用したKiCadの動作確認も完了しています。
-
-回路図PDF、BOM、製造用データを用意しています。RN2の実装値は4.7 kΩ（8素子共通端子型）です。基板を発注する前には、基板Revision、回路図とPCBの整合性、Gerber・ドリルデータ、ERC・DRCの結果を確認してください。正式公開時のKiCadバージョンおよび基板Revisionは今後明記します。
-
-組立時には、オシレータのピン配置・電源電圧、E/Qタイミング、リセット配線、周辺カードのアドレス設定を実際の回路図で確認してください。2種類のオシレータの同時実装や、競合するクロック・リセット出力の接続は避けてください。当初の仕様検討資料は設計履歴であり、完成版の回路図や組立手順の代わりにはなりません。
+KiCadプロジェクトは `hardware/cpu-board/` にあります。[回路図PDF](docs/schematics/rcbus-6309e-schematic.pdf)、[BOM](hardware/cpu-board/bom/BOM.md)、[実装資料](hardware/cpu-board/bom/ASSEMBLY.md)、[製造用データ](hardware/cpu-board/fabrication/gerber.zip) を参照してください。発注前に基板Revision、KiCadバージョン、ERC・DRC、Gerberとドリルデータの整合性を確認してください。標準動作は3 MHz、4 MHzは定格外の実験的動作です。
 
 ## ハードウェア診断・実機試験
 
@@ -121,7 +119,7 @@ KiCadプロジェクトは `hardware/cpu-board/` に配置します。対応す�
 
 測定にはオシロスコープ、Digilent Digital Discovery（WaveForms）、ZEROPLUS Logic Cube LAP-C(16032)を使用しました。RESET、E、Q、アドレス線、R/W、`/RD`、`/WR`、`/MREQ`、`/IORQ`、ROM選択、ACIAチップセレクトなどを観測しています。
 
-改造方法の詳細は [SC708メモリカード改造記録](docs/SC708_6309E_TestMemory_Modification.md) を参照してください。元のFLASHを用いる設計案と、実機のW27C512（A15固定）でのROM配置は異なります。
+SC708改造記録は別の第三者資料の確認が済むまで非公開とします。元のFlashを用いる設計案と実機のW27C512（A15固定）のROM配置は異なります。
 
 
 <p align="center">
@@ -157,21 +155,17 @@ FUZIXの移植に先立ち、ハードウェアの検証を目的とした診断
 - TMS9918A VBlank割込みおよびUART割込みとの共存。
 - SWI/RTIの動作。
 
-診断ROMのソースは本ハードウェアリポジトリの `firmware/diagnostic/` で管理する予定です。
+診断ROMのソースと生成済みROMは `firmware/diagnostic/` に収録しています。
 
 ### 試験資料と再現性
 
-ハードウェア関連の試験資料を以下の構成で公開する予定です。ファイル名は開発時の成果物を示しており、実際の配置・再配布条件は公開前に確認します。
-
 | 配置先 | 内容 |
 | --- | --- |
-| `docs/` | [SC708_6309E_TestMemory_Modification.md](docs/SC708_6309E_TestMemory_Modification.md) — 初期試験用SC708メモリカード改造記録（日本語） |
-| `firmware/tests/` | BRA、RAM55AA、FE80連続読出し、6850エコー試験プログラム・ROM |
-| `firmware/ram-diagnostic/` | `RAM_Diagnostic.asm`、`W27C512_A15Low_RAM_Diagnostic.bin`（初期32 KiB試験） |
-| `firmware/diagnostic/` | 後期のバンク切替メモリ用診断ROM v1.0、ソース・ビルドツール |
-| `tests/measurements/` | `Memory-access-timing-after-reset.sr`、`Memory-access-bra.sr`、`Memory-access-ram.sr`、`6809E.csv` |
-| `tests/logs/` | 診断結果・実機試験ログ |
-| `docs/` | ハードウェアに限定した試験報告書、トラブル対処、設計履歴 |
+| [firmware/tests/](firmware/tests/README.md) | 初期立上げ試験ソース・ROM |
+| [firmware/ram-diagnostic/](firmware/ram-diagnostic/README.md) | 32 KiB RAM診断 |
+| [firmware/diagnostic/](firmware/diagnostic/README.md) | 総合診断ROM v1.0、16 KiB・512 KiB版、ビルドツール |
+| [tests/measurements/](tests/measurements/README.md) | ロジックアナライザ測定記録（大容量CSVは除外） |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 実機試験報告 |
 
 ROMイメージはメモリ・シリアル構成に合ったものを使用してください。初期の64 KiB W27C512用イメージと後期のバンク切替Flash用イメージには互換性がありません。RAM診断はRAMの内容を書き換えるため、必要なデータは事前に保存してください。11月の開発報告書にはGAME09の詳細も含まれるので、原本は非公開で保存するか、ハードウェア部分だけを抽出した公開版を作成します。
 
@@ -181,7 +175,7 @@ ROMイメージはメモリ・シリアル構成に合ったものを使用し�
 
 上流FUZIXの `rcbus-6809` プラットフォームをベースにFUZIX 0.5を移植しました。当初予定していたMC6840の代わりにTMS9918AのVBlank割込みをシステムタイマーとして使用しています。CFからの自動起動、ルートファイルシステムのマウント、ログイン、シェルコマンド、ファイル操作、基本的なマルチタスク動作を実機で確認しました。
 
-移植パッチ、ブートROM、Dockerによるクロスビルド環境は別プロジェクト `RCBus-6309-FUZIX` で管理します。v1.0-rc1では実機確認済みのカーネルとブートROMをバイト単位で再現できました。新規生成したCFイメージ全体の実機回帰試験はまだ確認されていません。
+移植パッチ、ブートROM、Dockerによるクロスビルド環境は別プロジェクト [RCBus-6309-FUZIX](https://github.com/kuwatay/RCBus-6309-FUZIX) で管理します。v1.0-rc1では実機確認済みのカーネルとブートROMをバイト単位で再現できました。新規生成したCFイメージ全体の実機回帰試験はまだ確認されていません。
 
 
 <p align="center">
@@ -222,7 +216,7 @@ sys        20.5
 
 GAME09は当初のハードウェア設計目標には含まれていませんでした。その後、応用ソフトウェアによるハードウェア試験としてGAME09インタプリタを移植し、初期のSC708・6850構成で正常動作を確認しました。GAME09とGAME09Cは著作権・再配布条件の確認後、別リポジトリで公開する予定です。ROMバイナリ、ダンプ、パッチスクリプト、詳細な移植資料は本ハードウェアリポジトリの対象外とします。
 
-関連リポジトリへのリンクは公開後に追加します。
+GAME09関連リポジトリへのリンクは公開後に追加します。
 
 ## 技術資料
 
@@ -230,37 +224,38 @@ GAME09は当初のハードウェア設計目標には含まれていません�
 - [メモリマップ](docs/MEMORY_MAP.md)
 - [I/Oマップ](docs/IO_MAP.md)
 - [ハードウェア試験報告](docs/TEST_REPORT.md)
-- [SC708改造記録](docs/SC708_6309E_TestMemory_Modification.md)
-- [回路図PDF](docs/schematics/rcbus-6309e-schematic.pdf)
-- [部品表](hardware/cpu-board/bom/BOM.md)
-- [実装資料](hardware/cpu-board/bom/ASSEMBLY.md)
 - [開発履歴](CHANGELOG.md)
 
 ## リポジトリ構成
 
-公開用の予定構成です。一部の関連資料は準備中です。
+正式公開版の構成（概要）：
 
 ```text
 RCBus-6309/
 ├── README.md
 ├── README-jp.md
 ├── LICENSE
+├── LICENSES/
 ├── THIRD_PARTY.md
 ├── CHANGELOG.md
 ├── hardware/
-│   └── cpu-board/       # KiCad設計、独自ライブラリ、BOM、製造データ
+│   └── cpu-board/
 ├── firmware/
-│   ├── tests/           # 初期立上げ試験プログラム
-│   ├── ram-diagnostic/  # 初期32 KiB RAM診断
-│   └── diagnostic/      # バンク切替メモリ用診断ROM v1.0
-├── docs/                # 仕様書、回路図PDF、設計履歴
-│   ├── SC708_6309E_TestMemory_Modification.md
-│   └── ...
-├── images/              # 基板・システム写真
+│   ├── tests/
+│   ├── ram-diagnostic/
+│   └── diagnostic/
+├── docs/
+│   ├── HARDWARE.md
+│   ├── schematics/
+│   ├── IO_MAP.md
+│   ├── MEMORY_MAP.md
+│   └── TEST_REPORT.md
+├── images/
 └── tests/
-    ├── measurements/    # ロジックアナライザ測定データ・CSV
-    └── logs/            # 実機試験記録
+    └── measurements/
 ```
+
+`docs/history/` は内部開発記録として非公開とします。SC708改造記録も別途確認まで非公開です。
 
 ## 開発経緯
 
@@ -272,4 +267,4 @@ RCBus-6309/
 
 FUZIX公式サイト：<https://www.fuzix.org/>
 
-本プロジェクトは独立したコミュニティプロジェクトであり、RC2014やFUZIXの公式リリースではありません。基本設計、改変回路、ライブラリ部品については出典を明記し、元の再配布条件を尊重します。[LICENSE](LICENSE) と [THIRD_PARTY.md](THIRD_PARTY.md) は暫定版です。EtchedPixels氏の元設計の再配布条件が確定するまで、派生設計の公開は保留します。本READMEによって第三者の著作物に新たなライセンスを設定するものではありません。FUZIXおよびGAME09関連ソフトウェアにはそれぞれのライセンスが適用されます。
+本プロジェクトは独立したコミュニティプロジェクトです。Alan Cox氏の元設計に由来する改変CPUカードは、同氏の2026年12月13日の許諾に基づき CERN-OHL-P-2.0 で公開します。独自ファームウェアはMIT、独自の一般文書・写真・測定記録はCC BY 4.0とし、第三者資料は各自の条件を維持します。詳細は [LICENSE](LICENSE)、[THIRD_PARTY.md](THIRD_PARTY.md)、[ハードウェアの権利表示](hardware/cpu-board/NOTICE.md) を参照してください。FUZIXおよびGAME09関連ソフトウェアにはそれぞれのライセンスが適用されます。

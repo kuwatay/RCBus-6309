@@ -4,13 +4,21 @@ All dates refer to development records, not necessarily PCB fabrication dates. H
 
 日付は開発記録に基づく。PCB Revision、診断ROM版、FUZIX移植版は独立して管理する。
 
-## Unreleased — GitHub preparation (2026-12-13)
+## v1.0 — Hardware design release (2026-12-14)
+
+- Alan Cox granted permission on 2026-12-13 for the modified hardware design to be released under CERN-OHL-P-2.0 with attribution.
+- Hardware design, schematic and fabrication documentation prepared for publication.
+- Experimental 4 MHz FUZIX operation with a 16 MHz oscillator: 2 MiB CF sequential read in 22.0 seconds (93.1 KiB/s).
+- Internal history and SC708 modification notes remain private. FUZIX upstream contribution remains under consideration.
+- Release label does not imply a new PCB revision or completion of all 4 MHz diagnostic tests.
+
+## 2026-12-13 — GitHub preparation
 
 - Organized KiCad project, custom footprints and four custom symbols; KiCad loading confirmed by the designer.
 - Prepared BOM and assembly notes; RN2 confirmed as 4.7 kΩ.
 - Added bilingual README, schematic PDF, SC708 modification notes and technical documentation.
 - Photographed CPU card, modified memory card, initial setup and FUZIX setup.
-- Prepared provisional licensing documentation; upstream hardware redistribution terms still require confirmation.
+- Prepared provisional licensing documentation; upstream hardware redistribution terms were subsequently clarified on 2026-12-13.
 - Separate FUZIX and GAME09/GAME09C projects; no GAME09 ROM or implementation details in this hardware release.
 - PCB revision, fabrication archive consistency, final ERC/DRC, firmware and evidence placement remain to be confirmed.
 
