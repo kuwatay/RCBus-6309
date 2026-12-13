@@ -1,0 +1,20 @@
+RCBus-6309 — licensing notice (draft, 2026-12-13)
+Copyright (c) 2026 Yoshitaka Kuwata (original contributions only).
+
+This is a proposed multi-license notice for owner approval, not a grant of
+rights to third-party material. Do not publish the derived CPU-board design
+until the upstream licensing question has been resolved.
+
+Proposed allocation after approval by the relevant rights holders:
+* Original hardware contributions: CERN-OHL-P-2.0, subject to upstream
+  permission and any conditions it imposes. No license is asserted over
+  Alan Cox's original design or over the combined design pending clearance.
+* Independently authored firmware and tools: MIT (LICENSES/MIT.txt), once
+  authorship and absence of incompatible third-party material are confirmed.
+* Independently authored documentation and photographs: CC-BY-4.0.
+* Independently authored standalone symbols and footprints: CERN-OHL-P-2.0.
+  Any copied or adapted KiCad library items retain their applicable license.
+
+Third-party material is not relicensed by this notice. See THIRD_PARTY.md.
+FUZIX, GAME09 and GAME09C are separate projects and are not covered here.
+Official license texts and references are listed in LICENSES/README.md.
